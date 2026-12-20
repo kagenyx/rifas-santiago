@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#8ed2f0">
-<title>Expedição 86 — Prémios em breve</title>
+<meta name="description" content="Conhece os prémios das Rifas de Santiago da Expedição 86. Sorteio a 13 de março: Vila Galé, Jardim Zoológico, Pastéis de Belém e Sweema.">
+<title>Expedição 86 — Prémios das Rifas de Santiago</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --blue: #245477;
+  --blue: #225174;
   --font-display: 'Fredoka', cursive, sans-serif;
   --font-body: 'Nunito', sans-serif;
 }
@@ -51,7 +52,7 @@ body { background: #dff4ff; color: var(--blue); }
 .topline { padding: 28px 5vw 0; text-align: center; position: relative; z-index: 3; }
 .eyebrow {
   font: 800 .82rem/1.5 var(--font-body); letter-spacing: .22em;
-  text-transform: uppercase; color: #386b88;
+  text-transform: uppercase; color: #245477;
 }
 h1 {
   font-family: var(--font-display); font-weight: 700;
@@ -60,207 +61,145 @@ h1 {
   text-shadow: 0 4px 0 #ffffffb5; letter-spacing: -0.01em;
 }
 
-/* ---------- HERO (PC) ---------- */
-.hero {
-  width: min(980px, 94vw);
-  margin: 10px auto 0;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: clamp(28px, 7vw, 110px);
-  z-index: 2;
+/* Prémios: fotografias em cartões com a estética da expedição. */
+::selection { background: #ffd166; color: #245477; }
+.page { padding: 32px 0 24px; }
+.topline { padding: 0 20px; }
+.eyebrow { margin: 0 0 10px; }
+h1 { font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1.05; margin: 0; }
+.intro { margin: 14px 0 0; font-size: 1.05rem; font-weight: 800; }
+.prizes { width: min(1060px, calc(100% - 48px)); margin: 30px auto; }
+.prize-list {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px; list-style: none; padding: 0; margin: 0;
 }
-.hero-left {
-  position: relative;
-  width: min(340px, 40%);
-  align-self: flex-start;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 8px;
+.prize {
+  position: relative; padding: 10px 10px 20px;
+  border-radius: 16px; background: #fff9e9;
+  box-shadow: 0 12px 25px #315d7526;
 }
-.hero-copy {
-  position: relative;
-  z-index: 2; /* o cartão fica POR CIMA da liana, que nasce de trás dele */
-  width: 100%;
-  background: #fff9e9e6;
-  border: 2px solid #fff;
-  border-radius: 22px;
-  padding: 22px 24px;
-  box-shadow: 0 14px 30px #315d7524;
-  backdrop-filter: blur(6px);
-  transform: rotate(-1.5deg);
+.prize:nth-child(odd) { transform: rotate(-1.5deg); }
+.prize:nth-child(even) { transform: rotate(1.5deg); }
+.prize-image {
+  width: 100%; height: 155px; display: block;
+  object-fit: cover; border-radius: 10px; background: #e8efdc;
 }
-.hero-copy .small {
-  font: 800 .72rem var(--font-body); letter-spacing: .16em;
-  text-transform: uppercase; color: #e07a5f;
+.prize-image.sweema { object-fit: contain; background: #7b8552; padding: 20px; }
+.prize-copy { padding: 16px 8px 0; }
+.place {
+  display: inline-block; margin: 0 0 8px; padding: 5px 10px;
+  border-radius: 6px; background: #fae7bc; color: #775027;
+  font-size: .75rem; line-height: 1.2; font-weight: 800;
 }
-.hero-copy h2 {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(1.85rem, 3.4vw, 2.7rem); line-height: 1.05;
-  margin: 6px 0 0; color: #245477;
+.prize:first-child .place { background: #ffd166; color: #604018; }
+.prize h2 {
+  font: 600 clamp(1.4rem, 2.2vw, 1.7rem)/1.1 var(--font-display);
+  margin: 0; text-wrap: balance;
 }
-
-/* Liana presa ao cartão: margem negativa + pivô na ponta da liana */
-.scout-liana {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: clamp(190px, 21vw, 250px);
-  height: auto;
-  margin-top: -28px;          /* sobe para ficar escondida atrás do cartão */
-  margin-left: 6%;
-  filter: drop-shadow(0 10px 12px #355b7428);
-  transform-origin: 62% 0;    /* ajusta este % se a liana não estiver ao centro */
-  animation: swing 4.2s ease-in-out infinite;
-}
-@keyframes swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-
-.carl {
-  display: block;
-  height: clamp(340px, 42vw, 470px);
-  width: auto;
-  max-width: 55%;
-  object-fit: contain;
-  object-position: bottom;
-  filter: drop-shadow(0 13px 15px #355b7430);
-  position: relative;
-  z-index: 1;
-}
-
-.notice-wrap {
-  position: relative; z-index: 4; padding: 0 18px 14px;
-  display: flex; justify-content: center; margin-top: -4px; /* Carl "pousa" na caixa */
-}
+.prize p { font-size: .88rem; line-height: 1.5; margin: 10px 0 0; color: #3e6172; }
+.notice-wrap { padding: 0 24px; display: flex; justify-content: center; }
 .notice {
   max-width: 560px; width: 100%; text-align: center;
-  padding: 20px 26px 24px; color: #fff4df;
-  background: linear-gradient(135deg, #a96d40, #80502f);
+  padding: 16px 24px 20px; color: #fff4df;
+  background: linear-gradient(135deg, #925b35, #80502f);
   border: 5px solid #d7a66e; border-radius: 16px;
   box-shadow: 0 10px 24px #315d7540, inset 0 0 0 2px #6d432d;
 }
-.notice h3 {
-  font-family: var(--font-display); font-weight: 600; margin: 0 0 14px;
-  font-size: clamp(1.45rem, 3.4vw, 2rem); letter-spacing: 0.01em;
-}
-.countdown { display: flex; justify-content: center; gap: clamp(8px, 2vw, 14px); }
-.time-box {
-  background: #5c361d; border: 2px solid #c9965b; border-radius: 12px;
-  padding: 10px 12px; min-width: clamp(64px, 16vw, 84px);
-  box-shadow: inset 0 3px 6px #00000040;
-}
-.time-box span {
-  display: block; font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1;
-  color: #ffd166; text-shadow: 0 2px 0 #3d210f;
-}
-.time-box small {
-  display: block; margin-top: 4px; font: 800 .68rem/1 var(--font-body);
-  text-transform: uppercase; letter-spacing: .12em; color: #f4dec2;
+.notice h2 { font: 600 1.1rem/1.3 var(--font-display); margin: 0 0 4px; }
+.notice time {
+  font: 700 clamp(2rem, 5vw, 2.8rem)/1.1 var(--font-display);
+  color: #ffd166; text-shadow: 0 2px 0 #654023;
 }
 footer {
-  text-align: center; padding: 6px 18px 24px;
+  text-align: center; padding: 24px 18px 0;
   font: 800 .75rem/1.6 var(--font-body); letter-spacing: .16em;
-  text-transform: uppercase; color: #426d82; position: relative; z-index: 2;
+  text-transform: uppercase; color: #426d82;
 }
-
-/* ---------- MOBILE ---------- */
-@media (max-width: 650px) {
-  .page { justify-content: flex-start; }
-  .topline { padding-top: 24px; }
-
-  .hero {
-    display: block;
-    width: 100%;
-    height: clamp(420px, 112vw, 540px);  /* mais curto: sobe o resto */
-    margin-top: 0;
-  }
-  /* No telemóvel: sem cartão; o escuteiro pendura-se do título */
-  .hero-copy { display: none; }
-  .hero-left {
-    position: absolute;
-    top: 0; left: 4%;
-    width: auto;
-    padding-top: 0;
-  }
-  .scout-liana {
-    width: clamp(160px, 46vw, 220px);
-    margin-top: -16px;   /* a liana sobe e fica escondida atrás do título */
-    margin-left: 0;
-    transform-origin: 62% 0;
-  }
-  .carl {
-    position: absolute;
-    right: 2%;
-    bottom: 0;
-    height: 72%;   /* % de uma zona mais alta: o Carl mantém o tamanho */
-    max-width: 60%;
-  }
-  .notice { padding: 18px 16px 20px; }
-  .notice-wrap { margin-top: auto; padding-bottom: 10px; }  /* caixa desce até ao rodapé */
-  footer { margin-top: 0; padding-top: 0; }
+@media (max-width: 900px) {
+  .prizes { max-width: 660px; }
+  .prize-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prize-image { height: 160px; }
+}
+@media (max-width: 480px) {
+  .page { padding: 24px 0 20px; }
+  .eyebrow { font-size: .7rem; letter-spacing: .14em; }
+  .intro { font-size: .9rem; margin-top: 10px; }
+  .prizes { width: calc(100% - 32px); margin: 22px auto 24px; }
+  .prize-list { gap: 14px 12px; }
+  .prize { padding: 7px 7px 14px; border-radius: 12px; }
+  .prize-image { height: 105px; border-radius: 7px; }
+  .prize-image.sweema { padding: 12px; }
+  .prize-copy { padding: 10px 3px 0; }
+  .place { font-size: .7rem; padding: 4px 7px; margin-bottom: 7px; }
+  .prize h2 { font-size: 1.28rem; }
+  .prize p { font-size: .78rem; line-height: 1.4; margin-top: 7px; }
+  .notice-wrap { padding: 0 18px; }
+  .notice { padding: 12px 16px 16px; }
+  footer { padding-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud { animation: none; }
+  .cloud.a { left: 4%; }
+  .cloud.b { left: 78%; }
+  .cloud.c { left: 12%; }
 }
 </style>
 </head>
 <body>
 <main class="page">
-  <div class="sky-glow"></div>
-  <div class="cloud a"></div>
-  <div class="cloud b"></div>
-  <div class="cloud c"></div>
+  <div class="sky-glow" aria-hidden="true"></div>
+  <div class="cloud a" aria-hidden="true"></div>
+  <div class="cloud b" aria-hidden="true"></div>
+  <div class="cloud c" aria-hidden="true"></div>
 
   <header class="topline">
-    <div class="eyebrow">Agrupamento 760 · Beato</div>
+    <p class="eyebrow">Agrupamento 760 · Beato</p>
     <h1>Expedição 86</h1>
+    <p class="intro" id="prizes-title">Rifas de Santiago · Conhece os prémios!</p>
   </header>
 
-  <section class="hero">
-    <div class="hero-left">
-      <div class="hero-copy">
-        <div class="small">Rifas de Santiago</div>
-        <h2>Prémios a caminho!</h2>
-      </div>
-      <img class="scout-liana" src="./Design sem nome(5).png?v=2" alt="Escuteiro a balançar numa liana">
-    </div>
-    <img class="carl" src="./carl-baloes.png" alt="Carl com balões coloridos">
+  <section class="prizes" aria-labelledby="prizes-title">
+    <ol class="prize-list">
+      <li class="prize">
+        <img class="prize-image" src="./assets/vila-gale.png" width="798" height="231" alt="Vila Galé — fotografia do exterior" decoding="async">
+        <div class="prize-copy">
+          <span class="place">1.º prémio</span>
+          <h2>1 noite<br>Vila Galé</h2>
+          <p>Quarto twin standard com pequeno-almoço.</p>
+        </div>
+      </li>
+      <li class="prize">
+        <img class="prize-image" src="./assets/jardim-zoologico.jpg" width="900" height="600" alt="Lince-ibérico no Jardim Zoológico" decoding="async">
+        <div class="prize-copy">
+          <span class="place">2.º prémio</span>
+          <h2>2 bilhetes<br>Jardim Zoológico</h2>
+        </div>
+      </li>
+      <li class="prize">
+        <img class="prize-image" src="./assets/pasteis-de-belem.jpg" width="900" height="506" alt="Pastéis de Belém servidos à mesa" decoding="async">
+        <div class="prize-copy">
+          <span class="place">3.º prémio</span>
+          <h2>1 dúzia de<br>Pastéis de Belém</h2>
+        </div>
+      </li>
+      <li class="prize">
+        <img class="prize-image sweema" src="./sweema.jpg" width="150" height="150" alt="Sweema" decoding="async">
+        <div class="prize-copy">
+          <span class="place">4.º prémio</span>
+          <h2>1 capa de e-reader<br>Sweema</h2>
+        </div>
+      </li>
+    </ol>
   </section>
 
-  <section class="notice-wrap">
+  <section class="notice-wrap" aria-labelledby="draw-title">
     <div class="notice">
-      <h3 id="countdown-title">Revelação dos prémios em:</h3>
-      <div class="countdown" id="countdown">
-        <div class="time-box"><span id="days">00</span><small>Dias</small></div>
-        <div class="time-box"><span id="hours">00</span><small>Horas</small></div>
-        <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
-        <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
-      </div>
+      <h2 id="draw-title">Sorteio</h2>
+      <time datetime="2027-03-13">13 de março</time>
     </div>
   </section>
 
-  <footer>Santiago - 2027</footer>
+  <footer>Santiago · 2027</footer>
 </main>
-
-<script>
-const targetDate = new Date('2026-12-20T00:00:00').getTime();
-function updateCountdown() {
-  const distance = targetDate - Date.now();
-  if (distance <= 0) {
-    document.getElementById('countdown-title').textContent = 'Os prémios foram revelados!';
-    document.getElementById('countdown').innerHTML = '<p style="margin:6px 0 0;font-weight:800;font-size:1.1rem;color:#ffd166;">Atualiza a página para veres todas as surpresas!</p>';
-    return;
-  }
-  const d = Math.floor(distance / 864e5);
-  const h = Math.floor((distance % 864e5) / 36e5);
-  const m = Math.floor((distance % 36e5) / 6e4);
-  const s = Math.floor((distance % 6e4) / 1000);
-  document.getElementById('days').textContent = String(d).padStart(2, '0');
-  document.getElementById('hours').textContent = String(h).padStart(2, '0');
-  document.getElementById('minutes').textContent = String(m).padStart(2, '0');
-  document.getElementById('seconds').textContent = String(s).padStart(2, '0');
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
-</script>
 </body>
 </html>
