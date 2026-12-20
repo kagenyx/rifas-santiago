@@ -1,0 +1,17 @@
+[
+  {
+    "file": "assets/vila-gale.png",
+    "bytes": 252183,
+    "source": "User-provided image, attached in chat"
+  },
+  {
+    "file": "assets\\jardim-zoologico.jpg",
+    "bytes": 87406,
+    "source": "https://www.zoo.pt/media/animais/mamiferos/lince-iberico/lince-iberico-1.jpg"
+  },
+  {
+    "file": "assets\\pasteis-de-belem.jpg",
+    "bytes": 116624,
+    "source": "https://pasteisdebelem.pt/wp-content/uploads/2015/12/pasteis_mesafinal_5.jpg"
+  }
+]
